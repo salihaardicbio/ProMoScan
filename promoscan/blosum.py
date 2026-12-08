@@ -26,7 +26,7 @@ Saliha Ardıç
 
 from Bio.Align import substitution_matrices
 
-from motif_scanner.constants import AMINO_ACIDS
+from promoscan.constants import AMINO_ACIDS
 
 
 class BlosumMatrix:

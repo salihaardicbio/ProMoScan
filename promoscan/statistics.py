@@ -46,7 +46,7 @@ import bisect
 import math
 import random
 
-from motif_scanner.constants import AMINO_ACIDS, BACKGROUND_FREQUENCIES
+from promoscan.constants import AMINO_ACIDS, BACKGROUND_FREQUENCIES
 
 # Frequencies can be vanishingly small (pseudocount only); guard the
 # log against exact zeros (e.g. profiles built with pseudocount=0).
@@ -540,7 +540,7 @@ def annotate_multi_motif_rows(rows, nulls, profiles) -> None:
     Parameters
     ----------
     rows
-        Row dicts from MultiMotifScanner, each carrying
+        Row dicts from MultiProMoScan, each carrying
         "sequence_length".
 
     nulls

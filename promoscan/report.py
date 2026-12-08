@@ -339,7 +339,7 @@ class ReportWriter:
         ) as handle:
 
             handle.write(
-                "MotifScanner Summary Report\n"
+                "ProMoScan Summary Report\n"
             )
 
             handle.write(
@@ -732,7 +732,7 @@ class ReportWriter:
         ----------
         rows
             List of dicts as produced by
-            MultiMotifScanner.scan_records() - each containing
+            MultiProMoScan.scan_records() - each containing
             sequence_id, description, and per motif
             "<motif>_start", "<motif>_end", "<motif>_peptide",
             "<motif>_total", "<motif>_average", plus

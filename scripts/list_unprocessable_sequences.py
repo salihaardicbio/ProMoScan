@@ -1,10 +1,10 @@
 """
 list_unprocessable_sequences.py
 
-Standalone, one-off helper script. NOT part of the MotifScanner
+Standalone, one-off helper script. NOT part of the ProMoScan
 package or its CLI - it is not imported anywhere else in the
 project. Just a quick way to check, ahead of time, which sequences
-in a FASTA database MotifScanner would be unable to score at all,
+in a FASTA database ProMoScan would be unable to score at all,
 and why:
 
   - the sequence contains non-standard (non 20 standard) amino acids
@@ -34,7 +34,7 @@ STANDARD_AMINO_ACIDS = set("ACDEFGHIKLMNPQRSTVWY")
 def unprocessable_sequences(database_path, motif_length):
     """
     Returns a list of (sequence_id, reason) tuples for every sequence
-    in database_path that MotifScanner could not score.
+    in database_path that ProMoScan could not score.
     """
 
     problems = []

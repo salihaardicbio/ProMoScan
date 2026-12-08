@@ -19,8 +19,8 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
-from motif_scanner.motif_builder import MotifBuilder
-from motif_scanner.scanner import Scanner
+from promoscan.motif_builder import MotifBuilder
+from promoscan.scanner import Scanner
 
 logger = logging.getLogger(__name__)
 
@@ -74,7 +74,7 @@ def load_motifs_from_directory(motifs_dir, pseudocount=None):
     return profiles
 
 
-class MultiMotifScanner:
+class MultiProMoScan:
     """
     Scans protein sequences against several motif profiles at the
     same time. Motifs may have different lengths - each one is

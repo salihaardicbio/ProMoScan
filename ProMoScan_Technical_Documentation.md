@@ -1,4 +1,4 @@
-# MotifScanner — Technical Documentation
+# ProMoScan — Technical Documentation
 
 **Version:** 1.0.0
 **Author:** Saliha Ardıç
@@ -9,7 +9,7 @@
 ## 0. Purpose of this document
 
 This is a design record, not a user manual. `README.md` explains how to
-run the tool; `MotifScanner_Methodology.md` states the method in the
+run the tool; `ProMoScan_Methodology.md` states the method in the
 register a journal expects. This document explains **why the tool is
 built the way it is** — which alternatives were considered, which were
 rejected and on what grounds, what has actually been verified, and what
@@ -26,13 +26,13 @@ it should be read as a result.
 
 ## 1. What the tool does
 
-MotifScanner detects local sequence motifs in a protein database, given
+ProMoScan detects local sequence motifs in a protein database, given
 a small alignment of example instances of the motif.
 
 The distinguishing design choice is this: a residue that never appears
 in the training alignment can still score well, if it is biochemically
 similar to residues that do. A conventional position-weight-matrix
-scanner credits only what it has observed. MotifScanner additionally
+scanner credits only what it has observed. ProMoScan additionally
 credits substitutability, through a BLOSUM matrix and a physicochemical
 descriptor table.
 
@@ -413,7 +413,7 @@ The shuffled-null sequence sample is capped by reservoir sampling
 
 ### 4.3 Packaging
 
-`[tool.setuptools] packages = ["motif_scanner"]` is declared
+`[tool.setuptools] packages = ["promoscan"]` is declared
 explicitly. Without it, setuptools auto-discovery treats any stray
 top-level folder — a results directory, a scratch folder — as a second
 package and the build fails with *"Multiple top-level packages
@@ -678,7 +678,7 @@ than attributing to the tools what belongs to the problem.
   exists for sampling without replacement.
 - Tests for the statistics module, multi-motif mode and the score
   cache, including a regression test pinning known values.
-- Renaming the tool — `MotifScanner` collides with existing software.
+- Renaming the tool — `ProMoScan` collides with existing software.
 
 ---
 

@@ -12,10 +12,10 @@ from __future__ import annotations
 
 import logging
 
-from motif_scanner.constants import AMINO_ACIDS, WINDOW_STEP
-from motif_scanner.models import WindowResult
-from motif_scanner.scorer import PositionScorer
-from motif_scanner.statistics import build_llr_table, llr_score
+from promoscan.constants import AMINO_ACIDS, WINDOW_STEP
+from promoscan.models import WindowResult
+from promoscan.scorer import PositionScorer
+from promoscan.statistics import build_llr_table, llr_score
 
 logger = logging.getLogger(__name__)
 

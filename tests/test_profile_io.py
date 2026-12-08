@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 
-from motif_scanner.profile_io import ProfileIO
+from promoscan.profile_io import ProfileIO
 
 
 class TestProfileIO(unittest.TestCase):

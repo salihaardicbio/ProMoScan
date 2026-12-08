@@ -1,7 +1,7 @@
 """
 main.py
 
-Entry point for MotifScanner.
+Entry point for ProMoScan.
 
 Ties together the CLI, motif building/loading, scanning,
 and report generation.
@@ -29,14 +29,14 @@ import yaml
 from Bio import SeqIO
 from tqdm import tqdm
 
-from motif_scanner.cli import parse_arguments
-from motif_scanner.constants import DEFAULT_MATRIX
-from motif_scanner.motif_builder import MotifBuilder
-from motif_scanner.multi_motif import MultiMotifScanner, load_motifs_from_directory
-from motif_scanner.profile_io import ProfileIO
-from motif_scanner.report import ReportWriter
-from motif_scanner.scanner import Scanner
-from motif_scanner.statistics import (
+from promoscan.cli import parse_arguments
+from promoscan.constants import DEFAULT_MATRIX
+from promoscan.motif_builder import MotifBuilder
+from promoscan.multi_motif import MultiProMoScan, load_motifs_from_directory
+from promoscan.profile_io import ProfileIO
+from promoscan.report import ReportWriter
+from promoscan.scanner import Scanner
+from promoscan.statistics import (
     ExactNullDistribution,
     NullScoreDistribution,
     annotate_results,
@@ -54,7 +54,7 @@ DEFAULT_PROPERTY_FILE = PACKAGE_DIRECTORY / "aa_properties.csv"
 ##########################################################################
 # Worker-process helpers for --workers > 1.
 #
-# Each worker process builds its own Scanner / MultiMotifScanner once,
+# Each worker process builds its own Scanner / MultiProMoScan once,
 # via the pool initializer, and reuses it for every record handed to
 # that process instead of rebuilding it per record. These must stay as
 # top-level functions/globals so they can be pickled and sent to
@@ -111,7 +111,7 @@ def _init_multi_worker(
     profiles, property_file, matrix, blosum_weight, property_weight, exact_weight
 ):
     global _worker_multi_scanner
-    _worker_multi_scanner = MultiMotifScanner(
+    _worker_multi_scanner = MultiProMoScan(
         profiles=profiles,
         property_file=property_file,
         matrix=matrix,
@@ -324,7 +324,7 @@ def configure_logging(verbose: bool, level_name: str) -> logging.Logger:
         format="%(asctime)s [%(levelname)s] %(message)s",
     )
 
-    return logging.getLogger("motif_scanner")
+    return logging.getLogger("promoscan")
 
 
 def run_multi_motif_scan(args, config, logger) -> int:
@@ -354,7 +354,7 @@ def run_multi_motif_scan(args, config, logger) -> int:
         ", ".join(profiles.keys()),
     )
 
-    scanner = MultiMotifScanner(
+    scanner = MultiProMoScan(
         profiles=profiles,
         property_file=str(DEFAULT_PROPERTY_FILE),
         matrix=matrix_name,
@@ -552,7 +552,7 @@ def run_multi_motif_scan(args, config, logger) -> int:
 
 def main() -> int:
     """
-    MotifScanner command-line entry point.
+    ProMoScan command-line entry point.
     """
 
     args = parse_arguments()

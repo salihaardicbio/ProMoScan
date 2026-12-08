@@ -1,7 +1,7 @@
 """
 choose_threshold.py
 
-Standalone helper - NOT part of the MotifScanner package or CLI.
+Standalone helper - NOT part of the ProMoScan package or CLI.
 
 Helps decide where to put a score cut-off on a scan of a real
 database, where there are no positive/negative labels to optimise
@@ -55,10 +55,10 @@ from Bio import SeqIO
 from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
 
-from motif_scanner.constants import DEFAULT_MATRIX
-from motif_scanner.main import DEFAULT_PROPERTY_FILE, load_config
-from motif_scanner.motif_builder import MotifBuilder
-from motif_scanner.scanner import Scanner
+from promoscan.constants import DEFAULT_MATRIX
+from promoscan.main import DEFAULT_PROPERTY_FILE, load_config
+from promoscan.motif_builder import MotifBuilder
+from promoscan.scanner import Scanner
 
 
 # ----------------------------------------------------------------------

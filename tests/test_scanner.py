@@ -1,6 +1,6 @@
 import unittest
 
-from motif_scanner.scanner import Scanner
+from promoscan.scanner import Scanner
 
 
 class TestScanner(unittest.TestCase):

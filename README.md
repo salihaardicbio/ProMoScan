@@ -1,7 +1,7 @@
-# MotifScanner
+# ProMoScan
 
 
-motif-scanner \
+promoscan \
   --database your_database.fasta \
   --motifs-dir motifs/ \
   --output results/
@@ -16,7 +16,7 @@ Author: Saliha Ardıç
 
 1. **Build a motif profile** from an aligned set of example sequences
    (a FASTA file where every sequence has the same length). For each
-   column of the alignment, MotifScanner computes amino acid
+   column of the alignment, ProMoScan computes amino acid
    frequencies (with pseudocount correction), Shannon entropy, and a
    conservation weight.
 2. **Scan a protein database** by sliding a window the length of the
@@ -39,13 +39,13 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
-This installs the `motif-scanner` command-line tool.
+This installs the `promoscan` command-line tool.
 
 ## Project Structure
 
 ```text
-MotifScanner/
-├── motif_scanner/
+ProMoScan/
+├── promoscan/
 │   ├── models.py                  # Data classes (MotifProfile, WindowResult, ...)
 │   ├── motif_builder.py           # Builds a MotifProfile from an aligned FASTA
 │   ├── scorer.py                  # Scores one residue against one motif position
@@ -75,7 +75,7 @@ MotifScanner/
 ### Build a profile from an alignment and scan a database
 
 ```bash
-motif-scanner \
+promoscan \
   --database your_database.fasta \
   --alignment your_motif_alignment.fasta \
   --output results/
@@ -86,12 +86,12 @@ own protein database and aligned motif FASTA paths above.
 
 ### Scan using a previously saved profile
 
-`--profile` loads a motif profile from MotifScanner's own JSON
+`--profile` loads a motif profile from ProMoScan's own JSON
 schema (as written by `ProfileIO.save()`), so you can reuse a motif
 without re-parsing its alignment on every run:
 
 ```bash
-motif-scanner \
+promoscan \
   --database your_database.fasta \
   --profile your_motif_profile.json \
   --output results/
@@ -103,7 +103,7 @@ each run. To create a `--profile`-compatible JSON file, save one
 programmatically:
 
 ```python
-from motif_scanner import MotifBuilder, ProfileIO
+from promoscan import MotifBuilder, ProfileIO
 
 profile = MotifBuilder().build("your_motif_alignment.fasta")
 ProfileIO.save(profile, "your_motif_profile.json")
@@ -117,7 +117,7 @@ motif into a folder (the filename becomes the motif's name in the
 report) and use `--motifs-dir` instead of `--alignment`/`--profile`:
 
 ```bash
-motif-scanner \
+promoscan \
   --database your_database.fasta \
   --motifs-dir motifs/ \
   --output results/
@@ -193,7 +193,7 @@ logging:
 
 Only the `scoring`, `motif`, and `logging` sections are read by the
 tool. If `config.yaml` is missing entirely, or a section/key is
-omitted, MotifScanner falls back to these built-in defaults:
+omitted, ProMoScan falls back to these built-in defaults:
 `matrix: BLOSUM80`, `weights: {blosum: 0.60, property: 0.20, exact:
 0.20}`, `pseudocount: 0.001`, `logging level: INFO`.
 

@@ -1,6 +1,6 @@
 import unittest
 
-from motif_scanner.blosum import BlosumMatrix
+from promoscan.blosum import BlosumMatrix
 
 
 class TestBlosum(unittest.TestCase):

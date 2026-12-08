@@ -1,6 +1,6 @@
 import unittest
 
-from motif_scanner.conservation import Conservation
+from promoscan.conservation import Conservation
 
 
 class TestConservation(unittest.TestCase):

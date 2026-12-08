@@ -2,7 +2,7 @@
 evaluate_benchmark.py
 
 Standalone benchmark evaluation script - NOT part of the
-MotifScanner package or CLI.
+ProMoScan package or CLI.
 
 Turns a window-level results file into protein-level ranking
 metrics, which is what you need to ask "does this score separate
@@ -397,7 +397,7 @@ def collapse_to_proteins(
                     "delimiter is wrong. This usually means the file was "
                     "re-saved by a spreadsheet program using a different list "
                     "separator. Use the original file written by "
-                    "motif-scanner, or pass --delimiter explicitly."
+                    "promoscan, or pass --delimiter explicitly."
                 )
 
             raise ValueError(
@@ -485,7 +485,7 @@ def main():
     parser.add_argument(
         "--results",
         required=True,
-        help="Window-level results CSV written by motif-scanner.",
+        help="Window-level results CSV written by promoscan.",
     )
 
     parser.add_argument(
