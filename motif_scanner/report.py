@@ -76,7 +76,23 @@ class ReportWriter:
 
                 "Total_Score",
 
-                "Average_Score"
+                "Average_Score",
+
+                "LLR_Score",
+
+                "P_Value",
+
+                "E_Value",
+
+                "Bonferroni_P",
+
+                "Q_Value",
+
+                # How many windows the source protein yielded in
+                # total. In protein mode this is the k the row's
+                # p-value was corrected by, so the correction can be
+                # checked from the file alone.
+                "Windows_In_Protein"
 
             ])
 
@@ -110,7 +126,38 @@ class ReportWriter:
                     round(
                         result.average_score,
                         6
-                    )
+                    ),
+
+                    round(
+                        result.llr_score,
+                        4
+                    ),
+
+                    (
+                        format(result.p_value, ".6g")
+                        if result.p_value is not None
+                        else "NA"
+                    ),
+
+                    (
+                        format(result.e_value, ".6g")
+                        if result.e_value is not None
+                        else "NA"
+                    ),
+
+                    (
+                        format(result.bonferroni_p, ".6g")
+                        if result.bonferroni_p is not None
+                        else "NA"
+                    ),
+
+                    (
+                        format(result.q_value, ".6g")
+                        if result.q_value is not None
+                        else "NA"
+                    ),
+
+                    result.windows_in_sequence
 
                 ])
 
@@ -180,6 +227,26 @@ class ReportWriter:
                 "average_score":
 
                     result.average_score,
+
+                "llr_score":
+
+                    result.llr_score,
+
+                "p_value":
+
+                    result.p_value,
+
+                "e_value":
+
+                    result.e_value,
+
+                "bonferroni_p":
+
+                    result.bonferroni_p,
+
+                "q_value":
+
+                    result.q_value,
 
                 "positions": []
 
@@ -284,6 +351,10 @@ class ReportWriter:
             )
 
             handle.write(
+                f"Sequences skipped: {summary.get('skipped', 0)}\n"
+            )
+
+            handle.write(
                 f"Windows scored   : {summary['windows']}\n"
             )
 
@@ -367,6 +438,33 @@ class ReportWriter:
                 )
 
                 handle.write(
+                    f"LLR Score      : "
+                    f"{result.llr_score:.4f} bits\n"
+                )
+
+                if result.p_value is not None:
+
+                    handle.write(
+                        f"P-value        : "
+                        f"{result.p_value:.6g}\n"
+                    )
+
+                    handle.write(
+                        f"E-value        : "
+                        f"{result.e_value:.6g}\n"
+                    )
+
+                    handle.write(
+                        f"Bonferroni p   : "
+                        f"{result.bonferroni_p:.6g}\n"
+                    )
+
+                    handle.write(
+                        f"Q-value (BH)   : "
+                        f"{result.q_value:.6g}\n"
+                    )
+
+                handle.write(
                     "-" * 70 + "\n"
                 )
 
@@ -446,11 +544,67 @@ class ReportWriter:
     ##################################################################
 
     @staticmethod
+    def write_skipped(
+        skipped: list[tuple[str, str]],
+        output_file: str | Path
+    ):
+        """
+        Writes the list of sequences that could not be scored at all
+        (as opposed to sequences that scored below --minimum-score).
+
+        Parameters
+        ----------
+        skipped
+            List of (sequence_id, reason) tuples.
+
+        output_file
+            Output filename.
+        """
+
+        output_file = Path(output_file)
+
+        with open(
+            output_file,
+            "w",
+            encoding="utf-8"
+        ) as handle:
+
+            handle.write(
+                "Sequences That Could Not Be Processed\n"
+            )
+
+            handle.write(
+                "=" * 60 + "\n\n"
+            )
+
+            if not skipped:
+
+                handle.write(
+                    "None - every sequence in the database was "
+                    "scored.\n"
+                )
+
+            else:
+
+                handle.write(
+                    f"{len(skipped)} sequence(s) skipped:\n\n"
+                )
+
+                for sequence_id, reason in skipped:
+
+                    handle.write(
+                        f"{sequence_id}\t{reason}\n"
+                    )
+
+    ##################################################################
+
+    @staticmethod
     def write_all(
         results: list[WindowResult],
         summary: dict,
         output_directory: str | Path,
-        prefix: str = "motif_scan"
+        prefix: str = "motif_scan",
+        skipped: list[tuple[str, str]] | None = None,
     ):
         """
         Write all report files.
@@ -468,6 +622,10 @@ class ReportWriter:
 
         prefix
             Prefix for output filenames.
+
+        skipped
+            Optional list of (sequence_id, reason) tuples for
+            sequences that could not be scored at all.
 
         Returns
         -------
@@ -494,6 +652,10 @@ class ReportWriter:
 
         top_hits_file = output_directory / (
             f"{prefix}_top_hits.txt"
+        )
+
+        skipped_file = output_directory / (
+            f"{prefix}_skipped.txt"
         )
 
         ##############################################################
@@ -523,6 +685,11 @@ class ReportWriter:
             top_hits_file
         )
 
+        ReportWriter.write_skipped(
+            skipped or [],
+            skipped_file
+        )
+
         ##############################################################
 
         return {
@@ -535,7 +702,9 @@ class ReportWriter:
 
             "position_details": details_file,
 
-            "top_hits": top_hits_file
+            "top_hits": top_hits_file,
+
+            "skipped": skipped_file
 
         }
 
@@ -595,6 +764,10 @@ class ReportWriter:
             headers.append(f"{name} - Peptide")
             headers.append(f"{name} - Total_Score")
             headers.append(f"{name} - Average_Score")
+            headers.append(f"{name} - LLR_Score")
+            headers.append(f"{name} - P_Value")
+            headers.append(f"{name} - E_Value")
+            headers.append(f"{name} - Q_Value")
 
         headers.append("Multiplied_Average_Score")
         headers.append("Multiplied_Total_Score")
@@ -619,6 +792,17 @@ class ReportWriter:
                 values.append(row[f"{name}_peptide"])
                 values.append(round(row[f"{name}_total"], 6))
                 values.append(round(row[f"{name}_average"], 6))
+                values.append(round(row.get(f"{name}_llr", 0.0), 4))
+
+                # Statistics are absent when they were disabled, so
+                # write them as "NA" rather than a misleading zero.
+                for key in ("_p", "_e", "_q"):
+                    value = row.get(f"{name}{key}")
+                    values.append(
+                        float(format(value, ".6g"))
+                        if value is not None
+                        else "NA"
+                    )
 
             values.append(round(row["multiplied_average"], 10))
             values.append(round(row["multiplied_total"], 6))

@@ -27,3 +27,4 @@ Thumbs.db
 *.xlsx
 *.csv
 !examples/**/*.csv
+benchmark1/

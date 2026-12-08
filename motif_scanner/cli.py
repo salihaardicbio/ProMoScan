@@ -141,13 +141,39 @@ def build_parser() -> argparse.ArgumentParser:
 
     scan_group.add_argument(
 
+        "--report",
+
+        choices=["proteins", "windows"],
+
+        default="proteins",
+
+        help=(
+            "What one output row represents. 'proteins' (default) "
+            "reports each protein once, by its highest-scoring "
+            "window, with the p-value corrected for having taken a "
+            "maximum over that protein's windows. 'windows' reports "
+            "every window that passes --minimum-score, one row each, "
+            "with raw per-window p-values; use it when you need the "
+            "full score profile along a sequence, or several hits "
+            "per protein. Default: proteins."
+        )
+
+    )
+
+    scan_group.add_argument(
+
         "--minimum-score",
 
         type=float,
 
         default=0.0,
 
-        help="Minimum average score."
+        help=(
+            "Minimum average score. In protein mode this is applied "
+            "to each protein's best window, so a protein is either "
+            "reported or absent; in window mode it is applied to "
+            "every window separately."
+        )
 
     )
 
@@ -160,6 +186,62 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
 
         help="Keep only the top N hits."
+
+    )
+
+    scan_group.add_argument(
+
+        "--workers",
+
+        type=int,
+
+        default=1,
+
+        help=(
+            "Number of parallel worker processes to use for scanning "
+            "(default: 1 = sequential). Set this to your CPU's core "
+            "count for large databases to speed up scanning."
+        )
+
+    )
+
+    scan_group.add_argument(
+
+        "--null-samples",
+
+        type=int,
+
+        default=10000,
+
+        help=(
+            "Sample count for the SHUFFLED null model only; the "
+            "background model is computed exactly and ignores this "
+            "number. Set to 0 to skip p/E/q-value computation "
+            "entirely, in either mode. Default: 10000."
+        )
+
+    )
+
+    scan_group.add_argument(
+
+        "--null-model",
+
+        choices=["background", "shuffled"],
+
+        default="background",
+
+        help=(
+            "Null model for p-values. 'background' assumes residues "
+            "drawn independently from generic background amino acid "
+            "frequencies, and is computed EXACTLY by convolution - "
+            "no sampling, no resolution floor. Right for scanning a "
+            "real proteome. 'shuffled' draws windows from shuffled "
+            "copies of your own database sequences, preserving their "
+            "composition - right for curated or designed sets "
+            "(benchmarks, variant panels), where the background "
+            "model calls almost everything significant; it is "
+            "sampled, so --null-samples applies. Default: background."
+        )
 
     )
 

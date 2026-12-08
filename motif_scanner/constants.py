@@ -64,7 +64,7 @@ BACKGROUND_FREQUENCIES: Dict[str, float] = {
 # Default pseudocount
 ###############################################################################
 
-DEFAULT_PSEUDOCOUNT: float = 1.0
+DEFAULT_PSEUDOCOUNT: float = 0.001
 
 ###############################################################################
 # Default scoring weights

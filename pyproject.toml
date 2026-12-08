@@ -46,6 +46,12 @@ dependencies = [
 motif-scanner = "motif_scanner.main:main"
 
 [tool.setuptools]
+# Listed explicitly so that setuptools does not try to auto-discover
+# packages. Without this, any stray top-level folder in the project
+# root (a results folder, a scratch directory) is mistaken for a
+# second package and the build fails with
+# "Multiple top-level packages discovered in a flat-layout".
+packages = ["motif_scanner"]
 include-package-data = true
 
 [tool.setuptools.package-data]

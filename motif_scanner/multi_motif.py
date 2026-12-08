@@ -158,9 +158,15 @@ class MultiMotifScanner:
 
             best_hits[name] = max(hits, key=lambda hit: hit.average_score)
 
+        # The number of windows each motif had to choose from. Needed
+        # later to correct the p-value of the best window for the fact
+        # that it is a maximum over this many draws.
+        sequence_length = len(Scanner.clean_sequence(str(record.seq)))
+
         row = {
             "sequence_id": record.id,
             "description": record.description,
+            "sequence_length": sequence_length,
         }
 
         multiplied_average = 1.0
@@ -175,6 +181,7 @@ class MultiMotifScanner:
             row[f"{name}_peptide"] = hit.peptide
             row[f"{name}_total"] = hit.total_score
             row[f"{name}_average"] = hit.average_score
+            row[f"{name}_llr"] = hit.llr_score
 
             multiplied_average *= hit.average_score
             multiplied_total *= hit.total_score
